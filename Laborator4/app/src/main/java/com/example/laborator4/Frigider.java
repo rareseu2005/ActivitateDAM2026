@@ -1,7 +1,13 @@
 package com.example.laborator4;
+import androidx.room.Entity;
+import androidx.room.PrimaryKey;
+
+@Entity(tableName = "frigidere")
 
 public class Frigider {
 
+    @PrimaryKey(autoGenerate = true)
+    private int id;
     private String marca;
     private int capacitate;
     private boolean areCongelator;
@@ -68,7 +74,19 @@ public class Frigider {
         this.rating = rating;
     }
 
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
     public boolean EstePornit() {
+        return estePornit;
+    }
+
+    public boolean isEstePornit() {
         return estePornit;
     }
 

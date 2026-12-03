@@ -17,6 +17,9 @@ import android.widget.Switch;
 import android.widget.Button;
 import android.widget.ArrayAdapter;
 import android.content.Intent;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import android.widget.Toast;
 
 public class AdaugareActivity extends AppCompatActivity {
 
@@ -34,6 +37,8 @@ public class AdaugareActivity extends AppCompatActivity {
     protected int getLayoutId() {
         return R.layout.activity_adaugare;
     }
+    private final ExecutorService executor =
+            Executors.newSingleThreadExecutor();
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
@@ -116,23 +121,62 @@ public class AdaugareActivity extends AppCompatActivity {
                     estePornit
             );
 
-            Intent intent = new Intent();
+            btnSalveaza.setEnabled(false);
 
-            Bundle bundle = new Bundle();
+            executor.execute(() -> {
 
-            bundle.putString("marca", marca);
-            bundle.putInt("capacitate", capacitate);
-            bundle.putBoolean("areCongelator", areCongelator);
-            bundle.putString("tip", tip);
-            bundle.putString("clasaEnergetica", clasaEnergetica);
-            bundle.putFloat("rating", rating);
-            bundle.putBoolean("estePornit", estePornit);
+                try {
 
-            intent.putExtras(bundle);
+                    AppDatabase db =
+                            AppDatabase.getInstance(AdaugareActivity.this);
 
-            setResult(RESULT_OK, intent);
+                    db.frigiderDAO().insert(frigider);
 
-            finish();
+                    runOnUiThread(() -> {
+
+                        Toast.makeText(
+                                AdaugareActivity.this,
+                                "Frigider salvat in baza de date!",
+                                Toast.LENGTH_SHORT
+                        ).show();
+
+                        Intent intent = new Intent();
+
+                        Bundle bundle = new Bundle();
+
+                        bundle.putString("marca", marca);
+                        bundle.putInt("capacitate", capacitate);
+                        bundle.putBoolean("areCongelator", areCongelator);
+                        bundle.putString("tip", tip);
+                        bundle.putString("clasaEnergetica", clasaEnergetica);
+                        bundle.putFloat("rating", rating);
+                        bundle.putBoolean("estePornit", estePornit);
+
+                        intent.putExtras(bundle);
+
+                        setResult(RESULT_OK, intent);
+
+                        finish();
+                    });
+
+                } catch (Exception e) {
+
+                    runOnUiThread(() -> {
+                        btnSalveaza.setEnabled(true);
+
+                        Toast.makeText(
+                                AdaugareActivity.this,
+                                "Eroare: " + e.getMessage(),
+                                Toast.LENGTH_LONG
+                        ).show();
+                    });
+                }
+            });
         });
+    }
+    @Override
+    protected void onDestroy() {
+        executor.shutdown();
+        super.onDestroy();
     }
 }

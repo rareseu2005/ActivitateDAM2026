@@ -4,7 +4,6 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:gravity="center"
     android:padding="20dp">
 
     <Button
@@ -17,7 +16,6 @@
         android:id="@+id/btnAdaugareAI"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
         android:text="Adauga frigider - AI"
         android:backgroundTint="#123B59" />
 
@@ -26,6 +24,35 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
-        android:textSize="18sp" />
+        android:text="Frigidere salvate"
+        android:textSize="22sp"
+        android:textStyle="bold" />
+    <EditText
+        android:id="@+id/etCautare"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Introduceti marca"
+        android:inputType="text" />
+
+    <Button
+        android:id="@+id/btnCauta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Cauta frigider" />
+    <TextView
+        android:id="@+id/tvNumarFrigidere"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Numar frigidere: 0"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginTop="10dp" />
+
+    <ListView
+        android:id="@+id/lvFrigidere"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="10dp" />
 
 </LinearLayout>
