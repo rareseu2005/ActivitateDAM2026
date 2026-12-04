@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Adaugare frigider"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/etMarca"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Marca"
+            android:inputType="text"
+            android:minHeight="48dp"
+            />
+
+        <EditText
+            android:id="@+id/etCapacitate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Capacitate in litri"
+            android:inputType="number"
+            android:minHeight="48dp"
+            />
+
+        <CheckBox
+            android:id="@+id/cbCongelator"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Are congelator" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tip frigider"
+            android:textSize="18sp" />
+
+        <RadioGroup
+            android:id="@+id/rgTip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:checkedButton="@id/rbStandard">
+
+            <RadioButton
+                android:id="@+id/rbStandard"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Standard" />
+
+            <RadioButton
+                android:id="@+id/rbCombina"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Combina frigorifica" />
+
+        </RadioGroup>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Clasa energetica"
+            android:textSize="18sp" />
+
+        <Spinner
+            android:id="@+id/spClasaEnergetica"
+            android:layout_width="match_parent"
+            android:layout_height="48dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Evaluare"
+            android:textSize="18sp" />
+
+        <RatingBar
+            android:id="@+id/rbRating"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:numStars="5"
+            android:stepSize="0.5"
+            android:rating="3" />
+
+        <Switch
+            android:id="@+id/swPornit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Este pornit"
+            android:minHeight="48dp"
+            />
+
+        <Button
+            android:id="@+id/btnSalveaza"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Salveaza frigider" />
+
+    </LinearLayout>
+
+</ScrollView>

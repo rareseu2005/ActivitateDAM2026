@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="20dp">
+
+    <Button
+        android:id="@+id/btnAdaugare"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Adauga frigider" />
+
+    <Button
+        android:id="@+id/btnAfisare"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Afiseaza lista"
+        android:layout_marginTop="10dp" />
+
+    <TextView
+        android:id="@+id/tvNumar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Numar frigidere: 0"
+        android:gravity="center"
+        android:textSize="20sp"
+        android:layout_marginTop="20dp" />
+
+</LinearLayout>
